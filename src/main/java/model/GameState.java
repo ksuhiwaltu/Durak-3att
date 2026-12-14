@@ -19,7 +19,12 @@ public class GameState {
     private int maxAttacks;
     private boolean transferred;
 
-    public GameState(List<Player> players, Deck deck, Suit trumpSuit, int attackerIndex, int defenderIndex, int maxAttacks) {
+    public GameState(List<Player> players,
+                     Deck deck,
+                     Suit trumpSuit,
+                     int attackerIndex,
+                     int defenderIndex,
+                     int maxAttacks) {
 
         if (players == null || deck == null || trumpSuit == null) {
             throw new IllegalArgumentException("Игроки, колода и козырь не могут быть null");
@@ -47,6 +52,42 @@ public class GameState {
         this.maxAttacks = maxAttacks;
 
 
+    }
+
+    /**
+     *  Восстанавливает полное сохраненное состояние игры
+     *
+     * @param players список игроков
+     * @param deck колода
+     * @param trumpSuit козырная масть
+     * @param attackerIndex индекс атакующего
+     * @param defenderIndex индекс защитника
+     * @param maxAttacks максимальное количество атак
+     * @param attacks атаки на столе
+     * @param discardPile сброшенные карты
+     * @param transferred признак перевода
+     */
+    public GameState(
+            List<Player> players,
+            Deck deck,
+            Suit trumpSuit,
+            int attackerIndex,
+            int defenderIndex,
+            int maxAttacks,
+            List<Attack> attacks,
+            List<Card> discardPile,
+            boolean transferred) {
+
+        this(players, deck, trumpSuit, attackerIndex, defenderIndex, maxAttacks);
+
+        if (attacks == null || discardPile == null || attacks.stream().anyMatch(attack -> attack == null)
+                || discardPile.stream().anyMatch(card -> card == null)) {
+            throw new IllegalArgumentException("Некорректное состояние игры");
+        }
+
+        this.attacks.addAll(attacks);
+        this.discardPile.addAll(discardPile);
+        this.transferred = transferred;
     }
 
     /**
